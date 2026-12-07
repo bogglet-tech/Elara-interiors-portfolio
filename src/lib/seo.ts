@@ -69,7 +69,7 @@ export function buildGraph(opts: {
       areaServed: site.address.country,
       availableLanguage: site.languages,
     },
-    sameAs: site.socials.map((s) => s.href),
+    sameAs: [...new Set(site.socials.map((s) => s.href))],
     knowsAbout: [
       'Interior design',
       'Home interiors',
@@ -77,7 +77,7 @@ export function buildGraph(opts: {
       'Bedroom interiors',
       'Wardrobes',
       'Living and dining room interiors',
-      'Bespoke furniture',
+      'Customised movable furniture',
       'Apartment interiors',
       'Villa interiors',
     ],

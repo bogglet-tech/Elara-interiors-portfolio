@@ -1,0 +1,188 @@
+---
+// "Request received" popup. Opens on any page when a form is sent (the form scripts announce `elara:sent`).
+import Icon from './Icon.astro';
+import { whatsappLink } from '../data/site';
+---
+
+<dialog class="sd" id="success-dialog" aria-labelledby="sd-title" aria-describedby="sd-text" data-sd>
+  <button type="button" class="sd__close" data-sd-close aria-label="Close">
+    <Icon name="close" />
+  </button>
+
+  <svg class="sd__tick" viewBox="0 0 64 64" aria-hidden="true">
+    <circle cx="32" cy="32" r="29" />
+    <path d="M19 33.5 28 42.5 45.5 23.5" />
+  </svg>
+
+  <p class="sd__eyebrow">Request received</p>
+  <h2 id="sd-title" data-sd-title>Thank you</h2>
+  <p id="sd-text" class="sd__text" data-sd-text>We’ll call you within one working day.</p>
+
+  <ul class="sd__next" role="list">
+    <li><span>1</span>We review what you’ve told us</li>
+    <li><span>2</span>We call you within one working day</li>
+    <li><span>3</span>We book your free consultation</li>
+  </ul>
+
+  <div class="sd__actions">
+    <button type="button" class="btn" data-sd-close>Continue browsing</button>
+    <a class="btn btn--line" href={whatsappLink()} target="_blank" rel="noopener"><Icon name="whatsapp" />Chat on WhatsApp</a>
+  </div>
+</dialog>
+
+<style>
+  .sd {
+    width: min(520px, calc(100vw - 1.5rem));
+    max-height: calc(100dvh - 1.5rem);
+    margin: auto;
+    padding: clamp(2rem, 1.5rem + 2vw, 3rem) clamp(1.5rem, 1rem + 2vw, 2.75rem);
+    overflow-y: auto;
+    border: 0;
+    border-radius: 22px;
+    background: var(--cream);
+    color: var(--text);
+    text-align: center;
+    box-shadow: 0 30px 80px -20px rgb(30 19 13 / 0.6);
+  }
+  .sd::backdrop {
+    background: rgba(40, 26, 19, 0.6);
+    backdrop-filter: blur(4px);
+  }
+  .sd__close {
+    position: absolute;
+    top: 0.75rem;
+    right: 0.75rem;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 0;
+    border-radius: 50%;
+    background: none;
+    color: var(--espresso);
+    cursor: pointer;
+  }
+  .sd__close:hover {
+    background: rgba(103, 66, 48, 0.08);
+  }
+  .sd__close :global(svg) {
+    width: 22px;
+    height: 22px;
+  }
+
+  .sd__tick {
+    width: 84px;
+    height: 84px;
+    margin: 0 auto 1.25rem;
+    fill: none;
+    stroke: var(--mocha);
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .sd__tick circle {
+    fill: rgb(188 154 119 / 0.22);
+    stroke: var(--sand);
+  }
+  .sd__eyebrow {
+    margin: 0 auto 0.6rem;
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .sd h2 {
+    font-size: clamp(1.9rem, 1.4rem + 2vw, 2.6rem);
+    line-height: 1.08;
+  }
+  .sd__text {
+    margin: 1rem auto 1.75rem;
+    font-weight: 300;
+    color: var(--muted);
+  }
+
+  .sd__next {
+    display: grid;
+    gap: 0.6rem;
+    margin: 0 0 2rem;
+    padding: 1.25rem 1.25rem;
+    border-radius: 14px;
+    background: var(--white);
+    list-style: none;
+    text-align: left;
+    font-size: var(--fs-sm);
+  }
+  .sd__next li {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+  }
+  .sd__next span {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: var(--mocha);
+    color: var(--cream);
+    font-size: var(--fs-xs);
+    font-weight: 500;
+  }
+
+  .sd__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .sd[open] {
+      animation: sd-in 0.45s var(--ease-out) both;
+    }
+    .sd[open] .sd__tick circle {
+      stroke-dasharray: 183;
+      stroke-dashoffset: 183;
+      animation: sd-draw 0.7s 0.1s var(--ease) forwards;
+    }
+    .sd[open] .sd__tick path {
+      stroke-dasharray: 40;
+      stroke-dashoffset: 40;
+      animation: sd-draw 0.45s 0.6s var(--ease) forwards;
+    }
+    @keyframes sd-in {
+      from {
+        opacity: 0;
+        transform: translateY(18px) scale(0.96);
+      }
+    }
+    @keyframes sd-draw {
+      to {
+        stroke-dashoffset: 0;
+      }
+    }
+  }
+</style>
+
+<script>
+  import type { Sent } from '../scripts/enquiry';
+
+  const dlg = document.querySelector<HTMLDialogElement>('[data-sd]')!;
+  const title = dlg.querySelector<HTMLElement>('[data-sd-title]')!;
+  const text = dlg.querySelector<HTMLElement>('[data-sd-text]')!;
+  addEventListener('elara:sent', (e) => {
+    const { name, phone, kind } = (e as CustomEvent<Sent>).detail;
+    title.textContent = name ? `Thank you, ${name}` : 'Thank you';
+    text.textContent =
+      kind === 'callback'
+        ? `We’ve noted your number${phone ? ` (${phone})` : ''} and will call you back within one working day.`
+        : `We’ve received your enquiry and will call you${phone ? ` on ${phone}` : ''} within one working day.`;
+    document.querySelectorAll<HTMLDialogElement>('dialog[open]').forEach((d) => d !== dlg && d.close());
+    if (!dlg.open) dlg.showModal();
+  });
+
+  dlg.querySelectorAll('[data-sd-close]').forEach((b) => b.addEventListener('click', () => dlg.close()));
+  dlg.addEventListener('click', (e) => e.target === dlg && dlg.close());
+</script>

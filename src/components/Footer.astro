@@ -5,7 +5,7 @@ import { site, nav, whatsappLink, fullAddress } from '../data/site';
 import { categories } from '../data/content';
 
 const year = new Date().getFullYear();
-const socialIcon = (label: string) => label.toLowerCase() as 'instagram' | 'facebook' | 'youtube' | 'pinterest' | 'linkedin';
+const socialIcon = (label: string) => label.toLowerCase() as 'instagram' | 'whatsapp' | 'facebook';
 ---
 
 <footer class="ftr dark">
@@ -32,11 +32,6 @@ const socialIcon = (label: string) => label.toLowerCase() as 'instagram' | 'face
               </li>
             ))
           }
-          <li>
-            <a href={whatsappLink()} target="_blank" rel="noopener" aria-label="Chat with Elara Interiors on WhatsApp" title="WhatsApp">
-              <Icon name="whatsapp" />
-            </a>
-          </li>
         </ul>
       </div>
       <nav aria-label="Footer">
@@ -44,7 +39,7 @@ const socialIcon = (label: string) => label.toLowerCase() as 'instagram' | 'face
         <ul role="list">{nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}</ul>
       </nav>
       <div>
-        <h2>What we design</h2>
+        <h2>What we do</h2>
         <ul role="list">{categories.map((c) => <li><a href={`/services#${c.id}`}>{c.name}</a></li>)}</ul>
       </div>
       <div>

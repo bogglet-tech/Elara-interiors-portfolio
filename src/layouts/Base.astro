@@ -8,6 +8,8 @@ import { getImage } from 'astro:assets';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import QuickContact from '../components/QuickContact.astro';
+import LeadPopup from '../components/LeadPopup.astro';
+import SuccessDialog from '../components/SuccessDialog.astro';
 import { site } from '../data/site';
 import { photos } from '../data/content';
 import { buildGraph, type PageKind } from '../lib/seo';
@@ -119,6 +121,9 @@ const robots = noindex ? 'noindex, follow' : 'index, follow, max-image-preview:l
     </main>
     <Footer />
     <QuickContact />
+    {/* Call back popup on every page except Contact (which already is the form) and the 404 */}
+    {!noindex && path !== '/contact' && <LeadPopup />}
+    <SuccessDialog />
     <script>
       import '../scripts/custom-select';
     </script>

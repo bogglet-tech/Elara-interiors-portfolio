@@ -1,0 +1,81 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageBanner from '../../components/PageBanner.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import ConsultBand from '../../components/ConsultBand.astro';
+import { projects } from '../../data/projects';
+import { photos } from '../../data/content';
+
+const total = projects.reduce((n, p) => n + p.photos.length, 0);
+const lead = projects[0];
+---
+
+<Base
+  kind="CollectionPage"
+  title="Projects"
+  description="Home interior projects by Elara Interiors: apartments, villas and independent homes, with photos of every room we designed, made and installed."
+  ogImage={lead.cover.image}
+>
+  <PageBanner
+    crumb="Projects"
+    title="Homes we’ve finished"
+    intro={`${projects.length} projects, room by room. Open one to see every photo.`}
+    image={lead.cover.image}
+  />
+
+  <section class="section pj" aria-labelledby="pj-title">
+    <div class="wrap">
+      <div class="head">
+        <h2 id="pj-title">Selected projects</h2>
+        <div class="head__aside">
+          <p>{projects.length} homes and {total} photos. Each one was planned, made to measure and installed by our team.</p>
+        </div>
+      </div>
+
+      <ul class="pj__grid" role="list">
+        {
+          projects.map((p, i) => (
+            <li class="pj__item">
+              <ProjectCard project={p} index={i + 1} loading={i < 3 ? 'eager' : 'lazy'} />
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <ConsultBand title="Want a home like these?" text="Tell us about your space and we’ll call you back within one working day to plan it with you." image={photos.bedroomSlats} />
+</Base>
+
+<style>
+  .pj {
+    padding-bottom: calc(var(--section) * 1.2);
+  }
+  .pj__grid {
+    display: grid;
+    gap: clamp(3rem, 2rem + 3vw, 5rem) clamp(1.25rem, 0.5rem + 2.4vw, 2.75rem);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  /* Staggered columns, like the brand book's layouts: every other column sits lower. */
+  @media (min-width: 640px) {
+    .pj__grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .pj__item:nth-child(2n) {
+      margin-top: clamp(2rem, 6vw, 5rem);
+    }
+  }
+  @media (min-width: 1100px) {
+    .pj__grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+    .pj__item:nth-child(2n) {
+      margin-top: 0;
+    }
+    .pj__item:nth-child(3n + 2) {
+      margin-top: 5rem;
+    }
+  }
+</style>

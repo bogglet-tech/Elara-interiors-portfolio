@@ -6,6 +6,8 @@ import Logo from '../components/Logo.astro';
 import Packages from '../components/Packages.astro';
 import Process from '../components/Process.astro';
 import ConsultBand from '../components/ConsultBand.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { projects } from '../data/projects';
 import logoWhite from '../assets/brand/logo-white.png';
 import { site, whatsappLink } from '../data/site';
 import { photos, categories, promises, gallery } from '../data/content';
@@ -18,6 +20,7 @@ const slides = [
   { image: photos.livingDark, caption: 'Living room with a dark feature wall', alt: 'Living room with a dark feature wall, low sofa and framed art' },
 ];
 const rail = [gallery[2], gallery[5], gallery[8], gallery[6], gallery[10], gallery[12]];
+const featured = projects.slice(0, 3);
 ---
 
 <Base
@@ -136,49 +139,19 @@ const rail = [gallery[2], gallery[5], gallery[8], gallery[6], gallery[10], galle
   </section>
 
   <!-- 3. Package offers -->
-  <Packages tone="white" />
+  <Packages tone="cream" />
 
-  <!-- 4. Introduction: brand book "Brand Introduction" slide -->
-  <section class="section intro" aria-labelledby="intro-title">
-    <div class="wrap intro__grid">
-      <div class="intro__art">
-        <div class="intro__photo cover" data-reveal>
-          <Picture
-            src={photos.greenLounge}
-            alt="Lounge with a green velvet sofa, wooden wall slats and a low wooden table"
-            widths={[400, 736]}
-            sizes="(min-width: 900px) 34vw, 80vw"
-            formats={['avif', 'webp']}
-          />
-        </div>
-        <div class="intro__mark" aria-hidden="true">
-          <Image src={logoWhite} alt="" width={220} densities={[1, 2]} />
-        </div>
-      </div>
-      <div class="intro__copy">
-        <h2 id="intro-title">Homes that feel uniquely yours</h2>
-        <p class="lede">
-          Elara Interiors is a contemporary interior design company. We turn houses into personal homes that reflect each
-          family’s lifestyle, preferences and plans for the future.
-        </p>
-        <p>
-          Great interiors go beyond how a room looks. They should be comfortable, practical and give you a lasting sense of
-          belonging. So every project starts with careful planning, uses quality materials, and is coordinated by our team
-          from the first concept to the final handover.
-        </p>
-        <a class="link" href="/about">Our story</a>
-      </div>
-    </div>
-  </section>
+  <!-- 4. Process: the five stages, straight after the packages -->
+  <Process />
 
   <!-- 5. What we design: hover rows that swap a preview photo -->
   <section class="section white wd" aria-labelledby="wd-title">
     <div class="wrap">
       <div class="head">
-        <h2 id="wd-title">What we design</h2>
+        <h2 id="wd-title">What we do</h2>
         <div class="head__aside">
-          <p>Take on the whole home, or start with the one room that needs it most.</p>
-          <a class="link" href="/services">All services</a>
+          <p>From a single room to the whole home, we plan it, make it and install it.</p>
+          <a class="link" href="/services">Services</a>
         </div>
       </div>
 
@@ -214,8 +187,38 @@ const rail = [gallery[2], gallery[5], gallery[8], gallery[6], gallery[10], galle
     </div>
   </section>
 
-  <!-- 6. Process -->
-  <Process />
+  <!-- 4. Introduction: brand book "Brand Introduction" slide -->
+  <section class="section intro" aria-labelledby="intro-title">
+    <div class="wrap intro__grid">
+      <div class="intro__art">
+        <div class="intro__photo cover" data-reveal>
+          <Picture
+            src={photos.greenLounge}
+            alt="Lounge with a green velvet sofa, wooden wall slats and a low wooden table"
+            widths={[400, 736]}
+            sizes="(min-width: 900px) 34vw, 80vw"
+            formats={['avif', 'webp']}
+          />
+        </div>
+        <div class="intro__mark" aria-hidden="true">
+          <Image src={logoWhite} alt="" width={220} densities={[1, 2]} />
+        </div>
+      </div>
+      <div class="intro__copy">
+        <h2 id="intro-title">Homes that feel uniquely yours</h2>
+        <p class="lede">
+          Elara Interiors is a contemporary interior design company. We turn houses into personal homes that reflect each
+          family’s lifestyle, preferences and plans for the future.
+        </p>
+        <p>
+          Great interiors go beyond how a room looks. They should be comfortable, practical and give you a lasting sense of
+          belonging. So every project starts with careful planning, uses quality materials, and is coordinated by our team
+          from the first concept to the final handover.
+        </p>
+        <a class="link" href="/about">Our story</a>
+      </div>
+    </div>
+  </section>
 
   <!-- 7. Made to measure (DLife's "factory" section, told honestly) -->
   <section class="mm" aria-labelledby="mm-title">
@@ -279,7 +282,23 @@ const rail = [gallery[2], gallery[5], gallery[8], gallery[6], gallery[10], galle
     </div>
   </section>
 
-  <!-- 9. Consultation -->
+  <!-- 9. Projects: three finished homes, each opening its own photo page -->
+  <section class="section white pjh" aria-labelledby="pjh-title">
+    <div class="wrap">
+      <div class="head">
+        <h2 id="pjh-title">Our projects</h2>
+        <div class="head__aside">
+          <p>Finished homes, photographed room by room. Open a project to see every photo.</p>
+          <a class="link" href="/projects">See all projects</a>
+        </div>
+      </div>
+      <ul class="pjh__grid" role="list">
+        {featured.map((p, i) => <li><ProjectCard project={p} index={i + 1} /></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <!-- 10. Consultation -->
   <ConsultBand />
 </Base>
 
@@ -567,7 +586,7 @@ const rail = [gallery[2], gallery[5], gallery[8], gallery[6], gallery[10], galle
 
   /* Stat strip */
   .promise {
-    padding-block: clamp(2.5rem, 2rem + 2vw, 3.75rem);
+    padding-block: clamp(2rem, 1.6rem + 1.6vw, 3rem);
     background: var(--white);
   }
   .promise .wrap {
@@ -578,14 +597,14 @@ const rail = [gallery[2], gallery[5], gallery[8], gallery[6], gallery[10], galle
     position: absolute;
     left: var(--gutter);
     right: var(--gutter);
-    bottom: calc(-1 * clamp(2.5rem, 2rem + 2vw, 3.75rem));
+    bottom: calc(-1 * clamp(2rem, 1.6rem + 1.6vw, 3rem));
     height: 1px;
     background: var(--line);
   }
   .promise__list {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    gap: 3rem 1.5rem;
+    gap: 2.25rem 1.25rem;
     margin: 0;
     padding: 0;
     list-style: none;
@@ -598,27 +617,30 @@ const rail = [gallery[2], gallery[5], gallery[8], gallery[6], gallery[10], galle
   .promise__item {
     display: grid;
     justify-items: center;
+    align-content: start; /* every item starts at the same height, so icons, values and labels line up across the row */
     gap: 0.4rem;
     text-align: center;
   }
   .promise__item :global(.promise__icon) {
-    width: 22px;
-    height: 22px;
-    margin-bottom: 0.9rem;
+    width: 30px;
+    height: 30px;
+    margin-bottom: 0.65rem;
     color: var(--sand);
-    stroke-width: 1.2;
+    stroke-width: 1.1;
   }
   .promise__value {
     font-family: var(--font-display);
-    font-size: clamp(2rem, 1.5rem + 1.8vw, 3rem);
+    font-size: clamp(1.4rem, 1rem + 1.5vw, 2.3rem);
     font-weight: 400;
     line-height: 1;
     letter-spacing: -0.01em;
+    white-space: nowrap; /* "Free 2D/3D" stays on one line, level with the other values */
     color: var(--mocha);
   }
   .promise__label {
-    margin-top: 0.5rem;
-    font-size: 0.75rem;
+    max-width: 28ch;
+    margin-top: 0.35rem;
+    font-size: 0.72rem;
     font-weight: 500;
     letter-spacing: 0.2em;
     text-transform: uppercase;
@@ -1034,6 +1056,23 @@ const rail = [gallery[2], gallery[5], gallery[8], gallery[6], gallery[10], galle
       transition: none;
     }
   }
+
+  /* ================= Projects ================= */
+  .pjh__grid {
+    display: grid;
+    gap: 3rem clamp(1.25rem, 0.5rem + 2.4vw, 2.75rem);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  @media (min-width: 900px) {
+    .pjh__grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+    .pjh__grid li:nth-child(2) {
+      margin-top: clamp(1.5rem, 4vw, 4rem);
+    }
+  }
 </style>
 
 <script>
@@ -1196,7 +1235,7 @@ const rail = [gallery[2], gallery[5], gallery[8], gallery[6], gallery[10], galle
   }
 
   /* Rooms showcase: one room in focus, auto-advances every 5s with a countdown ring on the next button.
-     Pauses on hover / keyboard focus, when off-screen, and for reduced motion. */
+     Runs wherever the mouse is. Pauses only for keyboard focus, when off-screen, and for reduced motion. */
   const rooms = document.querySelector<HTMLElement>('[data-rooms]');
   if (rooms) {
     const DUR = 5000;
@@ -1204,7 +1243,6 @@ const rail = [gallery[2], gallery[5], gallery[8], gallery[6], gallery[10], galle
     const all = [...rooms.querySelectorAll<HTMLElement>('[data-rm-item]')];
     const visible = () => all.filter((el) => el.offsetParent !== null);
     let timer: number | undefined;
-    let hovering = false;
     let focused = false;
     let inView = false;
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1222,7 +1260,7 @@ const rail = [gallery[2], gallery[5], gallery[8], gallery[6], gallery[10], galle
     };
     const restart = () => {
       stop();
-      if (reduce || hovering || focused || !inView) return;
+      if (reduce || focused || !inView) return;
       void rooms.offsetWidth; // restart the ring animation
       rooms.setAttribute('data-rm-playing', '');
       timer = window.setTimeout(() => go(current() + 1), DUR);
@@ -1239,9 +1277,13 @@ const rail = [gallery[2], gallery[5], gallery[8], gallery[6], gallery[10], galle
     );
 
     const list = rooms.querySelector('.rm')!;
-    list.addEventListener('mouseenter', () => { hovering = true; stop(); });
-    list.addEventListener('mouseleave', () => { hovering = false; restart(); });
-    list.addEventListener('focusin', () => { focused = true; stop(); });
+    // The countdown keeps running wherever the mouse is. Only keyboard focus pauses it (so keyboard users can read);
+    // focus left behind by a mouse click does not.
+    list.addEventListener('focusin', (e) => {
+      if (!(e.target as HTMLElement).matches(':focus-visible')) return;
+      focused = true;
+      stop();
+    });
     list.addEventListener('focusout', (e) => {
       if (list.contains((e as FocusEvent).relatedTarget as Node)) return;
       focused = false;

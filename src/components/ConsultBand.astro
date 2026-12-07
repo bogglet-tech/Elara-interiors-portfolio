@@ -3,7 +3,7 @@
 import { Picture } from 'astro:assets';
 import Icon from './Icon.astro';
 import EnquiryForm from './EnquiryForm.astro';
-import { site, whatsappLink } from '../data/site';
+import { site, whatsappLink, mapLink } from '../data/site';
 import { photos } from '../data/content';
 
 interface Props {
@@ -29,6 +29,7 @@ const {
     <div class="cb__direct">
       <a href={site.phoneHref}><Icon name="phone" />{site.phoneDisplay}</a>
       <a href={whatsappLink()} target="_blank" rel="noopener"><Icon name="whatsapp" />Chat on WhatsApp</a>
+      <a href={mapLink} target="_blank" rel="noopener"><Icon name="pin" />Find us on the map</a>
     </div>
   </div>
 </section>

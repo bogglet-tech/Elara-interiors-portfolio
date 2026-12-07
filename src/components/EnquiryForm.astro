@@ -1,17 +1,19 @@
 ---
-// Enquiry form. DUMMY SUBMIT: validates and shows a success message, nothing is sent yet.
-// To go live, set `endpoint` (e.g. https://api.web3forms.com/submit) and add the access key as a hidden input;
-// the script below already POSTs FormData when an endpoint is present.
+// Enquiry form. Validates, then POSTs FormData to `endpoint` (default: Web3Forms, which emails site.email).
+// Without an endpoint it only shows the success message (dummy mode).
 import { requirementOptions, homeTypeOptions } from '../data/content';
+import { site } from '../data/site';
 
 interface Props {
   id?: string;
   endpoint?: string;
 }
-const { id = 'enquiry-form', endpoint = '' } = Astro.props;
+// Submissions go to the studio's email through FormSubmit (see site.enquiryEndpoint)
+const { id = 'enquiry-form', endpoint = site.enquiryEndpoint } = Astro.props;
 ---
 
 <form class="form" id={id} data-enquiry data-endpoint={endpoint} novalidate>
+  <input type="hidden" name="access_key" value={site.web3formsKey} />
   <div class="form__fields">
     <div class="field">
       <label for={`${id}-name`}>Your name</label>
@@ -33,10 +35,16 @@ const { id = 'enquiry-form', endpoint = '' } = Astro.props;
       <p class="field__error" data-error-for="phone">Enter a 10-digit mobile number.</p>
     </div>
 
-    <div class="field field--full">
+    <div class="field">
       <label for={`${id}-email`}>Email <span class="field__opt">(optional)</span></label>
       <input id={`${id}-email`} name="email" type="email" autocomplete="email" />
       <p class="field__error" data-error-for="email">Enter an email like name@example.com.</p>
+    </div>
+
+    <div class="field">
+      <label for={`${id}-location`}>Location (city or area)</label>
+      <input id={`${id}-location`} name="location" type="text" autocomplete="address-level2" required />
+      <p class="field__error" data-error-for="location">Tell us where your home is.</p>
     </div>
 
     <div class="field">
@@ -92,6 +100,7 @@ const { id = 'enquiry-form', endpoint = '' } = Astro.props;
   }
   .field {
     display: grid;
+    align-content: start;
     gap: 0.2rem;
   }
   .field label {
@@ -199,6 +208,8 @@ const { id = 'enquiry-form', endpoint = '' } = Astro.props;
 </style>
 
 <script>
+  import { sendToStudio } from '../scripts/enquiry';
+
   const packageToRequirement: Record<string, string> = {
     '2bhk': 'Complete 2 BHK package',
     '4bhk': 'Complete 4 BHK package',
@@ -216,7 +227,8 @@ const { id = 'enquiry-form', endpoint = '' } = Astro.props;
 
     const validate = (input: HTMLInputElement) => {
       const field = input.closest('.field');
-      const ok = input.checkValidity();
+      if (input.name === 'location' || input.name === 'name') input.value = input.value.trim();
+      const ok = input.checkValidity() && !(input.required && input.value.trim() === '');
       field?.toggleAttribute('data-invalid', !ok);
       input.setAttribute('aria-invalid', String(!ok));
       const err = field?.querySelector<HTMLElement>('.field__error');
@@ -228,7 +240,7 @@ const { id = 'enquiry-form', endpoint = '' } = Astro.props;
       return ok;
     };
 
-    const checked = form.querySelectorAll<HTMLInputElement>('input[name="name"], input[name="phone"], input[name="email"]');
+    const checked = form.querySelectorAll<HTMLInputElement>('input[name="name"], input[name="phone"], input[name="email"], input[name="location"]');
     checked.forEach((i) => i.addEventListener('blur', () => i.value && validate(i)));
 
     form.addEventListener('submit', async (e) => {
@@ -243,19 +255,12 @@ const { id = 'enquiry-form', endpoint = '' } = Astro.props;
 
       submit.disabled = true;
       submit.textContent = 'Sending…';
-      const endpoint = form.dataset.endpoint;
       try {
-        if (endpoint) {
-          const res = await fetch(endpoint, { method: 'POST', body: data, headers: { Accept: 'application/json' } });
-          if (!res.ok) throw new Error(String(res.status));
-        } else {
-          await new Promise((r) => setTimeout(r, 600)); // dummy delay until a form endpoint is configured
-        }
-        const name = String(data.get('name') || '').trim().split(' ')[0];
+        // Emails the studio, then opens the success popup (SuccessDialog) via the `elara:sent` event
+        const { name } = await sendToStudio(form, 'enquiry', form.dataset.endpoint!);
         status.dataset.kind = 'ok';
         status.textContent = `Thank you${name ? `, ${name}` : ''}. We’ve received your request and will call you within one working day.`;
         form.setAttribute('data-sent', '');
-        status.focus();
       } catch {
         status.dataset.kind = 'error';
         status.textContent = 'Your request didn’t go through. Check your connection and try again, or message us on WhatsApp.';

@@ -1,6 +1,6 @@
 ---
 interface Props {
-  name: 'phone' | 'whatsapp' | 'mail' | 'pin' | 'clock' | 'menu' | 'close' | 'instagram' | 'facebook' | 'youtube' | 'chevron' | 'prev' | 'next' | 'team' | 'ruler' | 'gem' | 'support' | 'plus' | 'layers' | 'consult' | 'drawing' | 'production' | 'truck' | 'key' | 'check' | 'calendar' | 'calculator' | 'pinterest' | 'linkedin';
+  name: 'phone' | 'whatsapp' | 'mail' | 'pin' | 'clock' | 'menu' | 'close' | 'instagram' | 'facebook' | 'youtube' | 'chevron' | 'prev' | 'next' | 'team' | 'ruler' | 'gem' | 'support' | 'plus' | 'layers' | 'consult' | 'drawing' | 'production' | 'truck' | 'key' | 'check' | 'calendar' | 'calculator' | 'pinterest' | 'linkedin' | 'user' | 'shield' | 'timer' | 'rupee' | 'cube';
   class?: string;
 }
 const { name, class: cls } = Astro.props;
@@ -63,6 +63,38 @@ const { name, class: cls } = Astro.props;
     </>
   )}
   {name === 'plus' && <path d="M12 5v14M5 12h14" />}
+  {name === 'user' && (
+    <>
+      <circle cx="12" cy="8" r="3.8" />
+      <path d="M4.5 20a7.5 7.5 0 0 1 15 0" />
+    </>
+  )}
+  {name === 'timer' && (
+    <>
+      <circle cx="12" cy="13.5" r="7.5" />
+      <path d="M12 9.5v4l2.6 1.7" />
+      <path d="M9.5 3h5M12 3v3" />
+      <path d="m18.6 7 1.4-1.4" />
+    </>
+  )}
+  {name === 'rupee' && (
+    <>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M8.5 7.5h7M8.5 10.5h7M8.5 7.5h1.4a3 3 0 0 1 0 6H8.5l6 4" />
+    </>
+  )}
+  {name === 'cube' && (
+    <>
+      <path d="M12 3 20 7.5v9L12 21 4 16.5v-9Z" />
+      <path d="m4 7.5 8 4.5 8-4.5M12 12v9" />
+    </>
+  )}
+  {name === 'shield' && (
+    <>
+      <path d="M12 3 5 5.8v5.4c0 4.2 2.9 7.6 7 9.3 4.1-1.7 7-5.1 7-9.3V5.8Z" />
+      <path d="m9 12 2.2 2.2L15.2 10" />
+    </>
+  )}
   {name === 'pinterest' && (
     <>
       <circle cx="12" cy="12" r="9" />

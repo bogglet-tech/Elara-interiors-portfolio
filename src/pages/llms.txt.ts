@@ -2,6 +2,7 @@
 import type { APIRoute } from 'astro';
 import { site, fullAddress } from '../data/site';
 import { packages, categories, formatINR } from '../data/content';
+import { projects } from '../data/projects';
 
 export const GET: APIRoute = ({ site: base }) => {
   const u = (p: string) => new URL(p, base).href;
@@ -15,7 +16,7 @@ ${site.name} is a contemporary interior design company. One team handles consult
 ${packages.map((p) => `- ${p.title}: ${formatINR(p.price)}. ${p.summary}`).join('\n')}
 - Villas, independent houses and custom projects: quoted after a free consultation.
 
-## What we design
+## What we do
 ${categories.map((c) => `- ${c.name}: ${c.text}`).join('\n')}
 
 ## Contact
@@ -29,6 +30,8 @@ ${categories.map((c) => `- ${c.name}: ${c.text}`).join('\n')}
 - [Home](${u('/')}): overview, packages and how we work
 - [About](${u('/about')}): story, vision and mission
 - [Services](${u('/services')}): services, packages and frequently asked questions
+- [Projects](${u('/projects')}): finished home projects, each with its own photo page
+${projects.map((p) => `  - [${p.title}](${u(`/projects/${p.slug}`)}): ${p.summary}`).join('\n')}
 - [Gallery](${u('/gallery')}): photos by room
 - [Contact](${u('/contact')}): enquiry form, phone, WhatsApp and address
 

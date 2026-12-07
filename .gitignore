@@ -3,3 +3,7 @@ dist/
 .astro/
 .gstack/
 .DS_Store
+
+# Raw, full-size project photos. Run "npm run photos" to make the optimised copies in src/assets/projects
+project-originals/*
+!project-originals/README.md

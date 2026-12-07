@@ -11,7 +11,11 @@ export const site = {
   phoneDisplay: '+91 98765 43210', // TODO: real phone
   phoneHref: 'tel:+919876543210', // TODO
   whatsappNumber: '919876543210', // TODO: WhatsApp number, country code, no "+" or spaces
-  email: 'hello@elarainteriors.in', // TODO
+  email: 'elarainteriors0@gmail.com',
+  // Enquiry, contact and popup forms are emailed to the address above through Web3Forms (https://web3forms.com).
+  // Get the free access key: enter the email on web3forms.com, then paste the key emailed to you below.
+  enquiryEndpoint: 'https://api.web3forms.com/submit',
+  web3formsKey: '8e4187b4-0a62-41f9-ac47-6800daa6dcbf',
 
   address: {
     street: 'Studio address line', // TODO
@@ -38,14 +42,14 @@ export const site = {
   ],
 
   socials: [
-    // TODO: real profile URLs. Remove any the client doesn't use.
-    { label: 'Instagram', href: 'https://www.instagram.com/' },
-    { label: 'Facebook', href: 'https://www.facebook.com/' },
-    { label: 'YouTube', href: 'https://www.youtube.com/' },
-    { label: 'Pinterest', href: 'https://www.pinterest.com/' },
-    { label: 'LinkedIn', href: 'https://www.linkedin.com/' },
+    // The profile links listed on the client's Linktree (https://linktr.ee/elarainteriors.co)
+    { label: 'Instagram', href: 'https://www.instagram.com/elarainteriors.in' },
+    { label: 'WhatsApp', href: 'https://wa.me/917907155128' },
+    { label: 'Facebook', href: 'https://www.facebook.com/share/1FtWiHHqzS' },
   ],
 };
+
+export const mapLink = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(site.mapQuery)}`;
 
 export const whatsappLink = (text = 'Hi Elara Interiors, I would like to discuss interiors for my home.') =>
   `https://wa.me/${site.whatsappNumber}?text=${encodeURIComponent(text)}`;
@@ -59,6 +63,7 @@ export const nav = [
   { label: 'Home', href: '/' },
   { label: 'About', href: '/about' },
   { label: 'Services', href: '/services' },
+  { label: 'Projects', href: '/projects' },
   { label: 'Gallery', href: '/gallery' },
   { label: 'Contact', href: '/contact' },
 ];

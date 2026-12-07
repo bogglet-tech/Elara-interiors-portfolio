@@ -29,6 +29,8 @@ import bedroomSunlit from '../assets/photos/bedroom-sunlit.jpg';
 import diningPendant from '../assets/photos/dining-pendant.jpg';
 import bedroomLamps from '../assets/photos/bedroom-lamps.jpg';
 import livingDark from '../assets/photos/living-dark.jpg';
+import package2bhk from '../assets/photos/package-2bhk.jpg';
+import package4bhk from '../assets/photos/package-4bhk.jpg';
 import villaPool from '../assets/photos/villa-pool.jpg';
 import diningDarkwall from '../assets/photos/dining-darkwall.jpg';
 // Renders from the client's brand book (low resolution, ~740px wide: use at medium sizes only)
@@ -67,6 +69,8 @@ export const photos = {
   diningPendant,
   bedroomLamps,
   livingDark,
+  package2bhk,
+  package4bhk,
   villaPool,
   diningDarkwall,
   goldenLiving,
@@ -116,8 +120,8 @@ export const packages: Package[] = [
     title: 'Complete 2 BHK home interior',
     price: 500000,
     summary: 'Living, dining, kitchen, wash area and both bedrooms, furnished and fitted.',
-    image: photos.livingDark,
-    imageAlt: 'Living room with a dark feature wall, low sofa and warm lamp light',
+    image: photos.package2bhk,
+    imageAlt: 'Living room with a grey sectional sofa, warm cove lighting, a tripod floor lamp and a textured feature wall',
     rooms: [...sharedRooms, bedroom('Master bedroom'), bedroom('Guest bedroom')],
   },
   {
@@ -126,8 +130,8 @@ export const packages: Package[] = [
     title: 'Complete 4 BHK home interior',
     price: 750000,
     summary: 'Everything in the 2 BHK package, plus a kids’ bedroom and a fourth bedroom.',
-    image: photos.bedroomSlats,
-    imageAlt: 'Bedroom with dark wooden wall slats, a deep teal throw and warm bedside lighting',
+    image: photos.package4bhk,
+    imageAlt: 'Bedroom with a tufted cream headboard, panelled wall, slatted side panels and soft cove lighting',
     rooms: [
       ...sharedRooms,
       bedroom('Master bedroom'),
@@ -141,7 +145,7 @@ export const packages: Package[] = [
 export const formatINR = (n: number) =>
   '₹' + new Intl.NumberFormat('en-IN', { maximumFractionDigits: 0 }).format(n);
 
-/* ---------- What we design ---------- */
+/* ---------- What we do ---------- */
 
 export const categories = [
   {
@@ -160,22 +164,22 @@ export const categories = [
   },
   {
     id: 'living',
-    name: 'Living and dining',
-    text: 'TV units, seating and dining sets sized to your room, with space left to move and gather.',
+    name: 'Living room',
+    text: 'TV walls, seating and lighting planned together, with space left to move, relax and gather.',
+    image: photos.livingLeather,
+    alt: 'Sunlit lounge with a tan leather sofa, gallery wall and indoor plants',
+  },
+  {
+    id: 'dining',
+    name: 'Dining',
+    text: 'Dining tables, seating and crockery storage sized to your room, for everyday meals and long family evenings.',
     image: photos.diningPendant,
     alt: 'Dining table under a black pendant light beside a dark lounge',
   },
   {
-    id: 'wardrobe',
-    name: 'Wardrobes',
-    text: 'Hinged and sliding wardrobes with the drawers, shelves and hanging space your clothes actually need.',
-    image: photos.wardrobeWood,
-    alt: 'Tall wooden wardrobe with panelled doors against a white wall',
-  },
-  {
     id: 'furniture',
-    name: 'Bespoke furniture',
-    text: 'Consoles, wall units and study tables made to fit the corners standard furniture leaves empty.',
+    name: 'Customised movable furniture',
+    text: 'Furniture made for your home, not a showroom. Console tables, chairs, dining sets, TV units and more, crafted to your size, finish and style. Rearrange them whenever you like, or carry them to your next home.',
     image: photos.furnitureConsole,
     alt: 'Entrance with a slatted wooden ceiling, slim console table and round mirror',
   },
@@ -216,10 +220,10 @@ export const process = [
 // Stat strip under the hero. Facts from the client brief only: swap in real figures
 // (years of experience, projects completed, warranty) when Elara provides them.
 export const promises = [
-  { icon: 'clock', value: '5 stages', label: 'Consultation to handover' },
-  { icon: 'drawing', value: '100%', label: 'Made to measure' },
-  { icon: 'check', value: 'One team', label: 'Design to installation' },
-  { icon: 'calendar', value: '₹5 Lakh', label: 'Complete 2 BHK package' },
+  { icon: 'timer', value: '40 Days', label: 'To a move-in ready home' },
+  { icon: 'shield', value: '15 Years', label: 'Warranty you can rely on' },
+  { icon: 'rupee', value: '₹5 Lakh', label: 'Complete 2 BHK package' },
+  { icon: 'cube', value: 'Free 2D/3D', label: 'Design consultation on full-service projects' },
 ];
 
 export const highlights = [
@@ -307,10 +311,10 @@ export const requirementOptions = [
   'Full home (custom)',
   'Modular kitchen',
   'Bedroom',
-  'Living and dining',
-  'Wardrobes',
-  'Bespoke furniture',
+  'Living room',
+  'Dining',
+  'Customised movable furniture',
   'Something else',
 ];
 
-export const homeTypeOptions = ['Apartment', 'Villa', 'Independent house', 'Office or commercial space'];
+export const homeTypeOptions = ['Apartment', 'Villa', 'Independent house'];

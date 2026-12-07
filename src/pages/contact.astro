@@ -3,11 +3,11 @@ import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import EnquiryForm from '../components/EnquiryForm.astro';
 import PageBanner from '../components/PageBanner.astro';
-import { site, whatsappLink, fullAddress } from '../data/site';
+import { site, whatsappLink, fullAddress, mapLink } from '../data/site';
 import { photos } from '../data/content';
 
 const mapSrc = `https://www.google.com/maps?q=${encodeURIComponent(site.mapQuery)}&output=embed`;
-const mapLink = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(site.mapQuery)}`;
+const socialIcon = (label: string) => label.toLowerCase() as 'instagram' | 'whatsapp' | 'facebook';
 ---
 
 <Base
@@ -58,7 +58,14 @@ const mapLink = `https://www.google.com/maps/search/?api=1&query=${encodeURIComp
           </li>
         </ul>
         <div class="ct__social">
-          {site.socials.map((s) => <a href={s.href} target="_blank" rel="noopener">{s.label}</a>)}
+          {
+            site.socials.map((s) => (
+              <a href={s.href} target="_blank" rel="noopener">
+                <Icon name={socialIcon(s.label)} />
+                {s.label}
+              </a>
+            ))
+          }
         </div>
       </aside>
     </div>
@@ -156,8 +163,17 @@ const mapLink = `https://www.google.com/maps/search/?api=1&query=${encodeURIComp
     border-top: 1px solid var(--line-dark);
   }
   .ct__social a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
     color: var(--cream);
     font-size: var(--fs-sm);
+  }
+  .ct__social a :global(svg) {
+    flex: none;
+    width: 20px;
+    height: 20px;
+    margin-top: 0;
   }
 
   .map {

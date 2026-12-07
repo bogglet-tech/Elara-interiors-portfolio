@@ -7,15 +7,18 @@ interface Props {
   intro?: string;
   image: ImageMetadata;
   crumb: string;
+  /** Middle breadcrumb for nested pages, e.g. Home / Projects / Title */
+  parent?: { label: string; href: string };
+  imageAlt?: string;
 }
-const { title, intro, image, crumb } = Astro.props;
+const { title, intro, image, crumb, parent, imageAlt = '' } = Astro.props;
 ---
 
 <section class="pb dark">
   <div class="pb__media cover">
     <Picture
       src={image}
-      alt=""
+      alt={imageAlt}
       widths={[640, 1024, 1600, 2000]}
       sizes="100vw"
       formats={['avif', 'webp']}
@@ -27,6 +30,7 @@ const { title, intro, image, crumb } = Astro.props;
     <nav aria-label="Breadcrumb" class="pb__crumb">
       <ol role="list">
         <li><a href="/">Home</a></li>
+        {parent && <li><a href={parent.href}>{parent.label}</a></li>}
         <li aria-current="page">{crumb}</li>
       </ol>
     </nav>
